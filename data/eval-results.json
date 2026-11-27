@@ -1,0 +1,934 @@
+{
+  "run_at": "2026-11-27T02:21:37.284Z",
+  "corpus": "Next.js v16.4.6 App Router docs",
+  "models": {
+    "embedding": "Xenova/bge-small-en-v1.5",
+    "rerank": "gemini-3.5-flash-lite",
+    "answer": "gemini-3.5-flash-lite",
+    "judge": "gemini-3.1-flash-lite"
+  },
+  "counts": {
+    "answerable": 30,
+    "unanswerable": 10
+  },
+  "retrieval": {
+    "bm25": {
+      "hit_at_1": 0.7,
+      "recall_at_5": 0.9666666666666667,
+      "mrr_at_10": 0.8166666666666665
+    },
+    "vector": {
+      "hit_at_1": 0.8,
+      "recall_at_5": 0.9333333333333333,
+      "mrr_at_10": 0.836111111111111
+    },
+    "hybrid": {
+      "hit_at_1": 0.8,
+      "recall_at_5": 0.9333333333333333,
+      "mrr_at_10": 0.8555555555555556
+    },
+    "hybrid + rerank": {
+      "hit_at_1": 0.8,
+      "recall_at_5": 0.9,
+      "mrr_at_10": 0.85
+    }
+  },
+  "answers": {
+    "answered_rate": 0.9666666666666667,
+    "fact_recall": 0.9444444444444444,
+    "fully_correct_rate": 0.9,
+    "faithful_rate": 0.9655172413793104,
+    "cited_rate": 0.9310344827586207,
+    "invalid_citations": 0,
+    "correct_abstention_rate": 1,
+    "false_abstention_rate": 0.03333333333333333
+  },
+  "questions": [
+    {
+      "id": "q01",
+      "question": "What's the default maximum request body size for Server Actions, and how do I raise it?",
+      "unanswerable": false,
+      "ranks": {
+        "bm25": 1,
+        "vector": 1,
+        "hybrid": 1,
+        "hybrid + rerank": 1
+      },
+      "abstained": false,
+      "abstained_before_generation": false,
+      "answer": "The default maximum request body size for Server Actions is 1MB [1][2]. You can raise it by configuring the `serverActions.bodySizeLimit` option in your `next.config.js` file [1][3]:\n\n```js next.config.js\n/** @type {import('next').NextConfig} */\n\nmodule.exports = {\n  experimental: {\n    serverActions: {\n      bodySizeLimit: '2mb',\n    },\n  },\n}\n```",
+      "citations": 3,
+      "invalid_citations": 0,
+      "sources": [
+        "serverActions › bodySizeLimit",
+        "Server Actions and Mutations › Security",
+        "Server Actions and Mutations › Configuration",
+        "proxyClientMaxBodySize",
+        "proxyClientMaxBodySize › Behavior"
+      ],
+      "facts_stated": 2,
+      "facts_total": 2,
+      "unsupported_claims": []
+    },
+    {
+      "id": "q02",
+      "question": "Which HTTP status code does redirect() send, and how do I make a permanent redirect instead?",
+      "unanswerable": false,
+      "ranks": {
+        "bm25": 1,
+        "vector": 1,
+        "hybrid": 1,
+        "hybrid + rerank": 1
+      },
+      "abstained": false,
+      "abstained_before_generation": false,
+      "answer": "The `redirect()` function uses a `307` status code by default for a temporary redirect [1][4]. To make a permanent redirect instead, you can use the `permanentRedirect` function, which uses a `308` status code [2][3][4].",
+      "citations": 4,
+      "invalid_citations": 0,
+      "sources": [
+        "redirect › FAQ › Why does redirect use 307 and 308?",
+        "permanentRedirect › Behavior",
+        "redirect › Behavior",
+        "How to handle redirects in Next.js",
+        "permanentRedirect",
+        "redirects"
+      ],
+      "facts_stated": 2,
+      "facts_total": 2,
+      "unsupported_claims": []
+    },
+    {
+      "id": "q03",
+      "question": "What happened to Middleware in Next.js 16?",
+      "unanswerable": false,
+      "ranks": {
+        "bm25": 1,
+        "vector": 1,
+        "hybrid": 3,
+        "hybrid + rerank": 2
+      },
+      "abstained": false,
+      "abstained_before_generation": false,
+      "answer": "In Next.js 16, Middleware is deprecated and renamed to Proxy to clarify its purpose and network boundary [2][3][6]. \n\nAdditional details regarding this change:\n* The file convention is renamed from `middleware.js` (or `.ts`) to `proxy.js` (or `.ts`) [1][2].\n* The named export `middleware` is deprecated and should be renamed to `proxy` [2].\n* Configuration flags containing the `middleware` name (such as `skipMiddlewareUrlNormalize`) are renamed to use `proxy` [2][5].\n* The `edge` runtime is not supported in `proxy`; its runtime is `nodejs` and cannot be configured [2][6].\n* A codemod is available to automatically migrate from the deprecated middleware convention to proxy [1][5]:\n  ```bash Terminal\n  npx @next/codemod@latest middleware-to-proxy .\n  ```",
+      "citations": 5,
+      "invalid_citations": 0,
+      "sources": [
+        "middleware.js",
+        "How to upgrade to version 16 › middleware to proxy",
+        "Proxy › Proxy",
+        "proxy.js › Migration to Proxy › How to Migrate",
+        "Codemods › Codemods › 16.0",
+        "proxy.js › Version history"
+      ],
+      "facts_stated": 2,
+      "facts_total": 2,
+      "unsupported_claims": []
+    },
+    {
+      "id": "q04",
+      "question": "What are the stale, revalidate and expire times of the default cacheLife profile?",
+      "unanswerable": false,
+      "ranks": {
+        "bm25": 1,
+        "vector": 1,
+        "hybrid": 1,
+        "hybrid + rerank": 2
+      },
+      "abstained": false,
+      "abstained_before_generation": false,
+      "answer": "The default `cacheLife` profile has a stale time of 5 minutes, a revalidate time of 15 minutes, and an expire time of never [1][2].",
+      "citations": 2,
+      "invalid_citations": 0,
+      "sources": [
+        "Revalidating › cacheLife",
+        "cacheLife › Reference › Preset cache profiles",
+        "use cache › Revalidation › Time-based revalidation",
+        "Building your application › Example › Cached product data"
+      ],
+      "facts_stated": 3,
+      "facts_total": 3,
+      "unsupported_claims": []
+    },
+    {
+      "id": "q05",
+      "question": "Which cacheLife profile fits content updated weekly, and when does it expire?",
+      "unanswerable": false,
+      "ranks": {
+        "bm25": 1,
+        "vector": 1,
+        "hybrid": 1,
+        "hybrid + rerank": 1
+      },
+      "abstained": false,
+      "abstained_before_generation": false,
+      "answer": "The `weeks` profile fits content updated weekly [1][2]. It expires in 30 days [2][3].",
+      "citations": 3,
+      "invalid_citations": 0,
+      "sources": [
+        "cacheLife › Usage › Using preset profiles",
+        "cacheLife › Reference › Preset cache profiles",
+        "Revalidating › cacheLife"
+      ],
+      "facts_stated": 2,
+      "facts_total": 3,
+      "unsupported_claims": []
+    },
+    {
+      "id": "q06",
+      "question": "What happens when someone visits a dynamic route that generateStaticParams didn't return?",
+      "unanswerable": false,
+      "ranks": {
+        "bm25": 1,
+        "vector": 1,
+        "hybrid": 1,
+        "hybrid + rerank": 1
+      },
+      "abstained": false,
+      "abstained_before_generation": false,
+      "answer": "What happens when someone visits a dynamic route not included in `generateStaticParams` depends on the `dynamicParams` route segment configuration option [1][3]:\n\n* **`true` (default):** Dynamic route segments are generated at request time (or on demand) and cached [1][2].\n* **`false`:** Dynamic route segments will return a 404 [1][2]. \n\n`dynamicParams` is not available when Cache Components is enabled [1].",
+      "citations": 3,
+      "invalid_citations": 0,
+      "sources": [
+        "dynamicParams",
+        "How to migrate from Pages to the App Router › Migrating from pages to app › Step 6: Migrating Data Fetching Methods",
+        "generateStaticParams"
+      ],
+      "facts_stated": 2,
+      "facts_total": 2,
+      "unsupported_claims": []
+    },
+    {
+      "id": "q07",
+      "question": "How can I show a loading hint on a link while its navigation is in progress?",
+      "unanswerable": false,
+      "ranks": {
+        "bm25": 1,
+        "vector": 1,
+        "hybrid": 1,
+        "hybrid + rerank": 1
+      },
+      "abstained": false,
+      "abstained_before_generation": false,
+      "answer": "You can show a loading hint while a navigation is in progress by using the `useLinkStatus` hook from `next/link` inside a descendant component of a `<Link>` [1][3]. \n\nHere is an example component using the hook:\n\n```tsx app/ui/loading-indicator.tsx\n'use client'\n\nimport { useLinkStatus } from 'next/link'\n\nexport default function LoadingIndicator() {\n  const { pending } = useLinkStatus()\n  return (\n    <span aria-hidden className={`link-hint ${pending ? 'is-pending' : ''}`} />\n  )\n}\n```\n\nTo prevent an unnecessary flash of the hint during fast navigation, you can debounce it by adding an initial animation delay (such as 100ms) and starting it as invisible [1][4]:\n\n```css app/styles/global.css\n.link-hint {\n  display: inline-block;\n  width: 0.6em;\n  height: 0.6em;\n  margin-left: 0.25rem;\n  border-radius: 9999px;\n  background: currentColor;\n  opacity: 0;\n  visibility: hidden; /* reserve space without showing the hint */\n}\n\n.link-hint.is-pending {\n  visibility: visible;\n  animation-name: fadeIn, pulse;\n  animation-duration: 200ms, 1s;\n  animation-delay: 100ms, 100ms;\n  animation-timing-function: ease, ease-in-out;\n  animation-iteration-count: 1, infinite;\n  animation-fill-mode: forwards, none;\n}\n\n@keyframes fadeIn {\n  to {\n    opacity: 0.35;\n  }\n}\n@keyframes pulse {\n  50% {\n    opacity: 0.15;\n  }\n}\n```",
+      "citations": 3,
+      "invalid_citations": 0,
+      "sources": [
+        "Linking and Navigating › What can make transitions slow? › Slow networks",
+        "useLinkStatus › Example › Inline link hint",
+        "useLinkStatus",
+        "useLinkStatus › Gracefully handling fast navigation"
+      ],
+      "facts_stated": 2,
+      "facts_total": 2,
+      "unsupported_claims": []
+    },
+    {
+      "id": "q08",
+      "question": "How do I build a small self-contained server for a Docker image?",
+      "unanswerable": false,
+      "ranks": {
+        "bm25": 2,
+        "vector": 5,
+        "hybrid": 3,
+        "hybrid + rerank": null
+      },
+      "abstained": false,
+      "abstained_before_generation": false,
+      "answer": "You can deploy a Next.js application using `output: \"standalone\"` to generate a minimal, production-ready Docker image containing only the required runtime files and dependencies [1]. \n\nFor containerizing your app and using this approach, you can refer to the Docker Standalone Output template example or Docker's official Next.js and React.js guides [1][2].",
+      "citations": 2,
+      "invalid_citations": 0,
+      "sources": [
+        "Deploying › Docker › Templates",
+        "Deploying › Docker"
+      ],
+      "facts_stated": 0,
+      "facts_total": 2,
+      "unsupported_claims": [
+        "The answer fails to explain how to implement the standalone output, specifically omitting the requirement to set output: 'standalone' in the next.config file."
+      ]
+    },
+    {
+      "id": "q09",
+      "question": "Is typedRoutes still experimental?",
+      "unanswerable": false,
+      "ranks": {
+        "bm25": 1,
+        "vector": 1,
+        "hybrid": 1,
+        "hybrid + rerank": 1
+      },
+      "abstained": false,
+      "abstained_before_generation": false,
+      "answer": "No, `typedRoutes` is not experimental; it has been marked as stable. \n\nYou should use `typedRoutes` directly in your configuration instead of `experimental.typedRoutes`.",
+      "citations": 0,
+      "invalid_citations": 0,
+      "sources": [
+        "typedRoutes"
+      ],
+      "facts_stated": 2,
+      "facts_total": 2,
+      "unsupported_claims": []
+    },
+    {
+      "id": "q10",
+      "question": "What does calling forbidden() do?",
+      "unanswerable": false,
+      "ranks": {
+        "bm25": 1,
+        "vector": 1,
+        "hybrid": 1,
+        "hybrid + rerank": 1
+      },
+      "abstained": false,
+      "abstained_before_generation": false,
+      "answer": "The `forbidden()` function throws an error to halt execution and render the forbidden UI (defined in a `forbidden.tsx` file) when invoked [2][3][4]. \n\nDepending on when it runs:\n* **Before streaming starts** (including during prerendering), it returns a `403` status code [1][4].\n* **After streaming starts**, the response status remains `200`, the page shell and loading UI stay visible, and Next.js adds a `noindex` meta tag while rendering the forbidden UI in place of the streamed-in content [1][2][4][5].\n\nAdditional behavior includes:\n* It has a TypeScript `never` return type, so execution stops automatically without needing to write `return forbidden()` [3].\n* Wrapping `forbidden()` in a `try/catch` block suppresses the interrupt so the forbidden UI will not render (unless `unstable_rethrow` is used) [3].\n* An un-awaited promise left calling `forbidden()` will throw where nothing catches it, preventing the forbidden UI from rendering and logging an unhandled rejection in development [3].\n* It cannot be called in the root layout [3].",
+      "citations": 5,
+      "invalid_citations": 0,
+      "sources": [
+        "forbidden › Examples › Calling forbidden() after streaming has started",
+        "forbidden › Examples › Calling forbidden() after streaming has started",
+        "forbidden › Good to know",
+        "forbidden.js",
+        "Optimizing the static shell › Example › Step 2: Move authentication behind Suspense"
+      ],
+      "facts_stated": 3,
+      "facts_total": 3,
+      "unsupported_claims": []
+    },
+    {
+      "id": "q11",
+      "question": "How do I run work, like logging, after a response has finished?",
+      "unanswerable": false,
+      "ranks": {
+        "bm25": 1,
+        "vector": 1,
+        "hybrid": 1,
+        "hybrid + rerank": 1
+      },
+      "abstained": false,
+      "abstained_before_generation": false,
+      "answer": "You can run work, such as logging, after a response has finished by using the `after` function or, in Proxy, by using `event.waitUntil()` [1][4].\n\n`after` schedules work to be executed after a response or prerender finishes, accepting a callback for tasks like logging and analytics [1]. It can be used in Server Components (including `generateMetadata`), Server Functions, Route Handlers, and Proxy [1]. \n\nExample using `after` in a layout:\n\n```tsx app/layout.tsx\nimport { after } from 'next/server'\n// Custom logging function\nimport { log } from '@/app/utils'\n\nexport default function Layout({ children }: { children: React.ReactNode }) {\n  after(() => {\n    // Execute after the layout is rendered and sent to the user\n    log()\n  })\n  return <>{children}</>\n}\n```[1]\n\nIn Proxy, you can use the `waitUntil` method on the `NextFetchEvent` instance to keep the invocation alive until background work like logging finishes:\n\n```tsx proxy.ts\nimport type { NextFetchEvent, NextRequest } from 'next/server'\n\nexport function proxy(request: NextRequest, event: NextFetchEvent) {\n  event.waitUntil(\n    fetch('https://example.com/log', {\n      method: 'POST',\n      body: JSON.stringify({ pathname: request.nextUrl.pathname }),\n    })\n  )\n}\n```[4]",
+      "citations": 2,
+      "invalid_citations": 0,
+      "sources": [
+        "after",
+        "after › Examples › With request APIs",
+        "after › Examples › With request APIs",
+        "proxy.js › Params › event"
+      ],
+      "facts_stated": 2,
+      "facts_total": 2,
+      "unsupported_claims": []
+    },
+    {
+      "id": "q12",
+      "question": "How long is code inside after() allowed to run?",
+      "unanswerable": false,
+      "ranks": {
+        "bm25": 2,
+        "vector": 1,
+        "hybrid": 1,
+        "hybrid + rerank": 1
+      },
+      "abstained": false,
+      "abstained_before_generation": false,
+      "answer": "`after` is allowed to run for the platform's default or configured max duration of your route [1]. If your platform supports it, you can configure this timeout limit using the `maxDuration` route segment config [1].",
+      "citations": 1,
+      "invalid_citations": 0,
+      "sources": [
+        "after › Reference › Parameters"
+      ],
+      "facts_stated": 2,
+      "facts_total": 2,
+      "unsupported_claims": []
+    },
+    {
+      "id": "q13",
+      "question": "Can I read cookies() inside after() in a Server Component page?",
+      "unanswerable": false,
+      "ranks": {
+        "bm25": 1,
+        "vector": 1,
+        "hybrid": 1,
+        "hybrid + rerank": 1
+      },
+      "abstained": false,
+      "abstained_before_generation": false,
+      "answer": "No, you cannot call `cookies()` inside the `after` callback in a Server Component [1][3]. Calling `cookies()` or `headers()` inside `after` in a Server Component will throw a runtime error [1]. \n\nTo use request data with `after` in a Server Component, read the cookies beforehand during the component's rendering lifecycle and pass the values into the `after` callback [1][2]:\n\n```tsx app/page.tsx\nimport { after } from 'next/server'\nimport { cookies, headers } from 'next/headers'\nimport { logUserAction } from '@/app/utils'\n\nexport default async function Page() {\n  // Read request data before `after` — this is allowed\n  const userAgent = (await headers()).get('user-agent') || 'unknown'\n  const sessionCookie =\n    (await cookies()).get('session-id')?.value || 'anonymous'\n\n  after(() => {\n    // Use the values read above\n    logUserAction({ sessionCookie, userAgent })\n  })\n\n  return <h1>My Page</h1>\n}\n```",
+      "citations": 3,
+      "invalid_citations": 0,
+      "sources": [
+        "after › Examples › With request APIs",
+        "after › Examples › With request APIs",
+        "after › Examples › With request APIs",
+        "cookies",
+        "cookies › Good to know",
+        "Migrating to Cache Components › Adopting incrementally"
+      ],
+      "facts_stated": 1,
+      "facts_total": 1,
+      "unsupported_claims": []
+    },
+    {
+      "id": "q14",
+      "question": "Why must error.js files start with 'use client'?",
+      "unanswerable": false,
+      "ranks": {
+        "bm25": 1,
+        "vector": 4,
+        "hybrid": 1,
+        "hybrid + rerank": 1
+      },
+      "abstained": false,
+      "abstained_before_generation": false,
+      "answer": "`error.js` files must start with `'use client'` because error boundaries must be Client Components [1][2][3][4].",
+      "citations": 4,
+      "invalid_citations": 0,
+      "sources": [
+        "error.js",
+        "error.js › Examples › Global Error",
+        "Error Handling › Handling uncaught exceptions › Global errors",
+        "Error Handling › Handling uncaught exceptions"
+      ],
+      "facts_stated": 1,
+      "facts_total": 1,
+      "unsupported_claims": []
+    },
+    {
+      "id": "q15",
+      "question": "What does global-error.js need that a normal error.js doesn't?",
+      "unanswerable": false,
+      "ranks": {
+        "bm25": 1,
+        "vector": 1,
+        "hybrid": 1,
+        "hybrid + rerank": 1
+      },
+      "abstained": false,
+      "abstained_before_generation": false,
+      "answer": "A `global-error.js` file must define its own `<html>` and `<body>` tags because it replaces the root layout or template when active [1][2]. A normal `error.js` wraps nested segments below it [3] but does not replace the root layout.",
+      "citations": 3,
+      "invalid_citations": 0,
+      "sources": [
+        "error.js › Examples › Global Error",
+        "Error Handling › Handling uncaught exceptions › Global errors",
+        "error.js"
+      ],
+      "facts_stated": 2,
+      "facts_total": 2,
+      "unsupported_claims": []
+    },
+    {
+      "id": "q16",
+      "question": "How do I organize routes into folders without the folder name appearing in the URL?",
+      "unanswerable": false,
+      "ranks": {
+        "bm25": 2,
+        "vector": 1,
+        "hybrid": 1,
+        "hybrid + rerank": 1
+      },
+      "abstained": false,
+      "abstained_before_generation": false,
+      "answer": "You can organize routes without affecting the URL structure by using route groups, which are created by wrapping a folder name in parentheses (e.g., `(folderName)`) [2][4]. \n\nThis convention indicates that the folder is for organizational purposes only and ensures the folder name is omitted from the resulting URL path [1][3][4].",
+      "citations": 4,
+      "invalid_citations": 0,
+      "sources": [
+        "Project structure and organization › Folder and file conventions › Route groups and private folders",
+        "Next.js Glossary › Route Groups",
+        "Project structure and organization › Examples › Split project files by feature or route",
+        "Route Groups › Convention",
+        "Project structure and organization › Organizing your project › Private folders",
+        "Next.js Glossary › Private Folders"
+      ],
+      "facts_stated": 1,
+      "facts_total": 1,
+      "unsupported_claims": []
+    },
+    {
+      "id": "q17",
+      "question": "How do I render two independent sections of a layout at the same time, like a dashboard with analytics and team panels?",
+      "unanswerable": false,
+      "ranks": {
+        "bm25": 1,
+        "vector": 1,
+        "hybrid": 1,
+        "hybrid + rerank": 1
+      },
+      "abstained": false,
+      "abstained_before_generation": false,
+      "answer": "You can render two independent sections of a layout at the same time by using Parallel Routes, which allow you to simultaneously render one or more pages within the same layout using named slots [1][2]. \n\nTo do this, create named slots using the `@folder` convention (such as `@analytics` and `@team`) inside your directory structure [2]. These slots are passed as props to the shared parent layout component and can be rendered alongside the `children` prop [2]:\n\n```tsx app/layout.tsx\nexport default function Layout({\n  children,\n  team,\n  analytics,\n}: {\n  children: React.ReactNode\n  analytics: React.ReactNode\n  team: React.ReactNode\n}) {\n  return (\n    <>\n      {children}\n      {team}\n      {analytics}\n    </>\n  )\n}\n```\n\nSlots are combined with the regular page component to form the final page and do not affect the URL structure [2].",
+      "citations": 2,
+      "invalid_citations": 0,
+      "sources": [
+        "Parallel Routes",
+        "Parallel Routes › Convention › Slots",
+        "Parallel Routes › Examples › Tab Groups",
+        "layout.js › Reference › Layout Props Helper",
+        "Layouts and Pages › Route Props Helpers",
+        "default.js"
+      ],
+      "facts_stated": 2,
+      "facts_total": 2,
+      "unsupported_claims": []
+    },
+    {
+      "id": "q18",
+      "question": "What does the (..) prefix mean on a folder name?",
+      "unanswerable": false,
+      "ranks": {
+        "bm25": null,
+        "vector": null,
+        "hybrid": null,
+        "hybrid + rerank": null
+      },
+      "abstained": true,
+      "abstained_before_generation": false,
+      "answer": null,
+      "citations": 0,
+      "invalid_citations": 0,
+      "sources": [
+        "Route Groups › Convention",
+        "Project structure and organization › Organizing your project › Route groups"
+      ]
+    },
+    {
+      "id": "q19",
+      "question": "How do I keep a folder of helpers inside app/ from becoming a route?",
+      "unanswerable": false,
+      "ranks": {
+        "bm25": 1,
+        "vector": 1,
+        "hybrid": 1,
+        "hybrid + rerank": 1
+      },
+      "abstained": false,
+      "abstained_before_generation": false,
+      "answer": "To prevent a folder inside `app/` from becoming a route, you can use a private folder by prefixing its name with an underscore (e.g., `_components`) [2]. \n\nAlternatively, because a route segment is only publicly accessible when a `page.js` or `route.js` file is added to it, you can safely colocate project files (like helpers) inside route segments as long as you do not add a `page.js` or `route.js` file to that specific folder [1].",
+      "citations": 2,
+      "invalid_citations": 0,
+      "sources": [
+        "Project structure and organization › Organizing your project › Colocation",
+        "Next.js Glossary › Private Folders",
+        "Route Groups › Convention",
+        "Next.js Glossary › Route Groups"
+      ],
+      "facts_stated": 1,
+      "facts_total": 1,
+      "unsupported_claims": []
+    },
+    {
+      "id": "q20",
+      "question": "When is the register function in instrumentation.ts called?",
+      "unanswerable": false,
+      "ranks": {
+        "bm25": 1,
+        "vector": 1,
+        "hybrid": 1,
+        "hybrid + rerank": 1
+      },
+      "abstained": false,
+      "abstained_before_generation": false,
+      "answer": "The `register` function is called **once** when a new Next.js server instance is initiated, and it must complete before the server is ready to handle requests [1][2]. Additionally, Next.js calls `register` in all environments [3].",
+      "citations": 3,
+      "invalid_citations": 0,
+      "sources": [
+        "instrumentation.js › Exports › register (optional)",
+        "How to set up instrumentation › Convention",
+        "How to set up instrumentation › Examples › Importing runtime-specific code",
+        "How to set up instrumentation with OpenTelemetry › Custom Spans"
+      ],
+      "facts_stated": 2,
+      "facts_total": 2,
+      "unsupported_claims": []
+    },
+    {
+      "id": "q21",
+      "question": "How do I expose an environment variable to browser code?",
+      "unanswerable": false,
+      "ranks": {
+        "bm25": 3,
+        "vector": 1,
+        "hybrid": 1,
+        "hybrid + rerank": 1
+      },
+      "abstained": false,
+      "abstained_before_generation": false,
+      "answer": "To expose an environment variable to the browser, you must prefix the variable name with `NEXT_PUBLIC_` [1]. \n\nWhen prefixed with `NEXT_PUBLIC_`, Next.js will inline the environment variable's value into the JavaScript bundle during `next build`, making it accessible to the browser [3].",
+      "citations": 2,
+      "invalid_citations": 0,
+      "sources": [
+        "How to use environment variables in Next.js › Loading Environment Variables",
+        "How to migrate from Create React App to Next.js › Migration Steps › Step 9: Migrate Environment Variables",
+        "How to use environment variables in Next.js › Loading Environment Variables",
+        "Next.js Glossary › Environment Variables",
+        "How to self-host your Next.js application › Environment Variables",
+        "env"
+      ],
+      "facts_stated": 2,
+      "facts_total": 2,
+      "unsupported_claims": []
+    },
+    {
+      "id": "q22",
+      "question": "What's the difference between updateTag and revalidateTag?",
+      "unanswerable": false,
+      "ranks": {
+        "bm25": 2,
+        "vector": 1,
+        "hybrid": 1,
+        "hybrid + rerank": 1
+      },
+      "abstained": false,
+      "abstained_before_generation": false,
+      "answer": "`updateTag` and `revalidateTag` both invalidate cached data, but they differ in where they can be used, their behavior, and their primary use cases [1][3]:\n\n* **Context:** `updateTag` can only be used in Server Actions [1][3]. `revalidateTag` can be used in both Server Actions and Route Handlers [1][3].\n* **Behavior:** `updateTag` immediately expires cached data so the next request waits for fresh content without serving stale data [1][3]. `revalidateTag` uses stale-while-revalidate semantics (recommended with `profile=\"max\"`), serving cached data while fetching fresh data in the background [1][3]. \n* **Use Case:** `updateTag` is designed for read-your-own-writes scenarios so a user immediately sees their changes [1][3]. `revalidateTag` is intended for background refreshes where a slight delay is acceptable, or when building webhooks and API endpoints [2][3].",
+      "citations": 3,
+      "invalid_citations": 0,
+      "sources": [
+        "updateTag › Differences from revalidateTag",
+        "updateTag › When to use updateTag",
+        "Revalidating › updateTag",
+        "Server Actions and Mutations › Choosing a cache update",
+        "revalidatePath › Relationship with revalidateTag and updateTag",
+        "revalidateTag › Usage"
+      ],
+      "facts_stated": 3,
+      "facts_total": 3,
+      "unsupported_claims": []
+    },
+    {
+      "id": "q23",
+      "question": "Which profile does the docs recommend passing as the second argument to revalidateTag?",
+      "unanswerable": false,
+      "ranks": {
+        "bm25": 1,
+        "vector": 1,
+        "hybrid": 1,
+        "hybrid + rerank": 1
+      },
+      "abstained": false,
+      "abstained_before_generation": false,
+      "answer": "The documentation recommends passing `\"max\"` as the second argument to `revalidateTag` [1, 2, 4, 6].",
+      "citations": 0,
+      "invalid_citations": 0,
+      "sources": [
+        "revalidateTag › Usage",
+        "revalidateTag › Parameters",
+        "revalidateTag",
+        "How to upgrade to version 16 › Caching APIs › revalidateTag",
+        "updateTag › Differences from revalidateTag",
+        "Revalidating › revalidateTag"
+      ],
+      "facts_stated": 1,
+      "facts_total": 1,
+      "unsupported_claims": []
+    },
+    {
+      "id": "q24",
+      "question": "What are the size limits for opengraph-image and twitter-image files?",
+      "unanswerable": false,
+      "ranks": {
+        "bm25": 1,
+        "vector": 1,
+        "hybrid": 1,
+        "hybrid + rerank": 1
+      },
+      "abstained": false,
+      "abstained_before_generation": false,
+      "answer": "The `twitter-image` file size must not exceed 5MB, and the `opengraph-image` file size must not exceed 8MB [1]. If these limits are exceeded, the build will fail [1].",
+      "citations": 1,
+      "invalid_citations": 0,
+      "sources": [
+        "opengraph-image and twitter-image › Image files (.jpg, .png, .gif)"
+      ],
+      "facts_stated": 2,
+      "facts_total": 2,
+      "unsupported_claims": []
+    },
+    {
+      "id": "q25",
+      "question": "How do I create a page at the root URL of my app?",
+      "unanswerable": false,
+      "ranks": {
+        "bm25": 3,
+        "vector": 10,
+        "hybrid": null,
+        "hybrid + rerank": null
+      },
+      "abstained": false,
+      "abstained_before_generation": false,
+      "answer": "To create a page at the root URL (`/`) of your application using the App Router, create an `app` folder with a `page.tsx` file inside it [1]. Both the root layout (`layout.tsx`) and the home page (`page.tsx`) will be rendered when visitors access the root of your application [1].\n\nHere is an example of the home page file:\n\n```tsx app/page.tsx\nexport default function Page() {\n  return <h1>Hello, Next.js!</h1>\n}\n```\n[1]",
+      "citations": 1,
+      "invalid_citations": 0,
+      "sources": [
+        "Installation › Manual installation › Create the app directory",
+        "Installation › Manual installation › Create the pages directory",
+        "How to migrate from Pages to the App Router › Migrating from pages to app › Step 2: Creating a Root Layout"
+      ],
+      "facts_stated": 1,
+      "facts_total": 1,
+      "unsupported_claims": []
+    },
+    {
+      "id": "q26",
+      "question": "Do layouts re-render when navigating between pages that share them?",
+      "unanswerable": false,
+      "ranks": {
+        "bm25": 3,
+        "vector": 5,
+        "hybrid": 2,
+        "hybrid + rerank": 2
+      },
+      "abstained": false,
+      "abstained_before_generation": false,
+      "answer": "No, layouts do not re-render on navigation; they preserve state, remain interactive, and are cached and reused to avoid unnecessary computation and server requests [1][2][4].",
+      "citations": 3,
+      "invalid_citations": 0,
+      "sources": [
+        "Next.js Glossary › Layout",
+        "layout.js › Caveats › Request Object",
+        "layout.js › Caveats › Pathname",
+        "Layouts and Pages › Creating a layout",
+        "How to implement authentication in Next.js › Authorization › Layouts and auth checks",
+        "useSearchParams › Behavior › Server Components"
+      ],
+      "facts_stated": 1,
+      "facts_total": 1,
+      "unsupported_claims": []
+    },
+    {
+      "id": "q27",
+      "question": "How do I check whether Draft Mode is enabled in a Server Component?",
+      "unanswerable": false,
+      "ranks": {
+        "bm25": 1,
+        "vector": 1,
+        "hybrid": 1,
+        "hybrid + rerank": 1
+      },
+      "abstained": false,
+      "abstained_before_generation": false,
+      "answer": "You can check if Draft Mode is enabled in a Server Component by awaiting the `draftMode()` function and checking its `isEnabled` property [1][2].\n\n```tsx app/page.ts\nimport { draftMode } from 'next/headers'\n\nexport default async function Page() {\n  const { isEnabled } = await draftMode()\n  return (\n    <main>\n      <h1>My Blog Post</h1>\n      <p>Draft Mode is currently {isEnabled ? 'Enabled' : 'Disabled'}</p>\n    </main>\n  )\n}\n```",
+      "citations": 2,
+      "invalid_citations": 0,
+      "sources": [
+        "draftMode › Examples › Checking if Draft Mode is enabled",
+        "draftMode",
+        "draftMode › Reference",
+        "How to preview content with Draft Mode in Next.js › Draft Mode with Cache Components",
+        "use cache › Constraints › Draft Mode",
+        "How to preview content with Draft Mode in Next.js › Step 4: Show a preview indicator"
+      ],
+      "facts_stated": 2,
+      "facts_total": 2,
+      "unsupported_claims": []
+    },
+    {
+      "id": "q28",
+      "question": "How do I limit Proxy to only run on certain paths?",
+      "unanswerable": false,
+      "ranks": {
+        "bm25": 1,
+        "vector": 3,
+        "hybrid": 2,
+        "hybrid + rerank": 1
+      },
+      "abstained": false,
+      "abstained_before_generation": false,
+      "answer": "You can limit Proxy to run on specific paths by exporting a `config` object with a `matcher` option [1][3]. \n\nWithout a `matcher`, Proxy runs on every request [1]. You can specify paths using the `matcher` in several ways:\n- **Single path:** Provide a string directly, such as `'/about'` [1].\n- **Multiple paths:** Provide an array of paths, such as `matcher: ['/about', '/contact']` [1].\n- **Complex paths / Regular expressions:** Use regular expressions or negative match patterns to include or exclude specific paths [1][4].\n- **Advanced filtering:** The `matcher` option also accepts an array of objects supporting `source`, `has`, and `missing` keys to bypass or target requests based on headers or specific criteria [2][4].\n\nExample using a single path:\n```ts proxy.ts\nexport const config = {\n  matcher: '/about/:path*',\n}\n```\n\nExample using negative matching to exclude certain files:\n```js proxy.js\nexport const config = {\n  matcher: [\n    '/((?!api|_next/static|_next/image|favicon.ico|sitemap.xml|robots.txt).*)',\n  ],\n}\n```",
+      "citations": 4,
+      "invalid_citations": 0,
+      "sources": [
+        "proxy.js › Exports › Config object (optional)",
+        "How to set a Content Security Policy (CSP) for your Next.js application › Nonces › Adding a nonce with Proxy",
+        "Proxy › Proxy › Example",
+        "proxy.js › Examples › Negative matching",
+        "How to use Next.js as a backend for your frontend › Proxy",
+        "proxy.js › Examples › Negative matching"
+      ],
+      "facts_stated": 1,
+      "facts_total": 1,
+      "unsupported_claims": []
+    },
+    {
+      "id": "q29",
+      "question": "How do I set the maximum execution time for a route?",
+      "unanswerable": false,
+      "ranks": {
+        "bm25": 1,
+        "vector": 1,
+        "hybrid": 1,
+        "hybrid + rerank": 1
+      },
+      "abstained": false,
+      "abstained_before_generation": false,
+      "answer": "You can set the maximum execution time for a route by exporting the `maxDuration` route segment config option in your layout, page, or route file [1]. \n\n```tsx layout.tsx | page.tsx | route.ts\nexport const maxDuration = 5\n```\n[1]",
+      "citations": 1,
+      "invalid_citations": 0,
+      "sources": [
+        "maxDuration",
+        "maxDuration › Server Actions",
+        "after › Reference › Parameters"
+      ],
+      "facts_stated": 1,
+      "facts_total": 1,
+      "unsupported_claims": []
+    },
+    {
+      "id": "q30",
+      "question": "What does the cacheLife max profile mean?",
+      "unanswerable": false,
+      "ranks": {
+        "bm25": 2,
+        "vector": 1,
+        "hybrid": 1,
+        "hybrid + rerank": 1
+      },
+      "abstained": false,
+      "abstained_before_generation": false,
+      "answer": "The `max` profile represents rarely changing content, such as legal pages and archived content [1]. \n\nWhen using the built-in `max` preset profile, the timing values are:\n- `stale`: 5m [2]\n- `revalidate`: 30d [2]\n- `expire`: 1y [2]",
+      "citations": 2,
+      "invalid_citations": 0,
+      "sources": [
+        "cacheLife › Usage › Using preset profiles",
+        "Revalidating › cacheLife",
+        "use cache › Revalidation",
+        "How to fetch client-side data with SWR › Cache server-provided data with Cache Components",
+        "How to fetch client-side data with TanStack Query › Cache server-provided data with Cache Components",
+        "cacheLife › Reference › Overriding the default cache profiles"
+      ],
+      "facts_stated": 3,
+      "facts_total": 3,
+      "unsupported_claims": []
+    },
+    {
+      "id": "u01",
+      "question": "How do I set up Nuxt's useAsyncData in my pages?",
+      "unanswerable": true,
+      "ranks": null,
+      "abstained": true,
+      "abstained_before_generation": true,
+      "answer": null,
+      "citations": 0,
+      "invalid_citations": 0,
+      "sources": []
+    },
+    {
+      "id": "u02",
+      "question": "How much does a Vercel Pro plan cost per month?",
+      "unanswerable": true,
+      "ranks": null,
+      "abstained": true,
+      "abstained_before_generation": true,
+      "answer": null,
+      "citations": 0,
+      "invalid_citations": 0,
+      "sources": []
+    },
+    {
+      "id": "u03",
+      "question": "How do I configure Prisma connection pooling with PgBouncer?",
+      "unanswerable": true,
+      "ranks": null,
+      "abstained": true,
+      "abstained_before_generation": true,
+      "answer": null,
+      "citations": 0,
+      "invalid_citations": 0,
+      "sources": []
+    },
+    {
+      "id": "u04",
+      "question": "What's the Angular equivalent of a Next.js layout?",
+      "unanswerable": true,
+      "ranks": null,
+      "abstained": true,
+      "abstained_before_generation": true,
+      "answer": null,
+      "citations": 0,
+      "invalid_citations": 0,
+      "sources": []
+    },
+    {
+      "id": "u05",
+      "question": "Which Next.js version will remove the Pages Router, and when?",
+      "unanswerable": true,
+      "ranks": null,
+      "abstained": true,
+      "abstained_before_generation": true,
+      "answer": null,
+      "citations": 0,
+      "invalid_citations": 0,
+      "sources": [
+        "Next.js Docs › App Router and Pages Router"
+      ]
+    },
+    {
+      "id": "u06",
+      "question": "How do I write a SwiftUI view that calls my Next.js API?",
+      "unanswerable": true,
+      "ranks": null,
+      "abstained": true,
+      "abstained_before_generation": true,
+      "answer": null,
+      "citations": 0,
+      "invalid_citations": 0,
+      "sources": []
+    },
+    {
+      "id": "u07",
+      "question": "What is the default port of a PostgreSQL server?",
+      "unanswerable": true,
+      "ranks": null,
+      "abstained": true,
+      "abstained_before_generation": true,
+      "answer": null,
+      "citations": 0,
+      "invalid_citations": 0,
+      "sources": []
+    },
+    {
+      "id": "u08",
+      "question": "How do I enable Django's CSRF middleware?",
+      "unanswerable": true,
+      "ranks": null,
+      "abstained": true,
+      "abstained_before_generation": true,
+      "answer": null,
+      "citations": 0,
+      "invalid_citations": 0,
+      "sources": []
+    },
+    {
+      "id": "u09",
+      "question": "Who founded Vercel and in what year?",
+      "unanswerable": true,
+      "ranks": null,
+      "abstained": true,
+      "abstained_before_generation": true,
+      "answer": null,
+      "citations": 0,
+      "invalid_citations": 0,
+      "sources": []
+    },
+    {
+      "id": "u10",
+      "question": "How do I add a Tailwind plugin for animations named tailwind-motion-pro?",
+      "unanswerable": true,
+      "ranks": null,
+      "abstained": true,
+      "abstained_before_generation": true,
+      "answer": null,
+      "citations": 0,
+      "invalid_citations": 0,
+      "sources": [
+        "CSS › Tailwind CSS",
+        "How to install Tailwind CSS v3 in your Next.js application › Configuring Tailwind v3",
+        "How to install Tailwind CSS v3 in your Next.js application › Installing Tailwind v3",
+        "How to use markdown and MDX in Next.js › Using custom styles and components › Using Tailwind typography plugin",
+        "How to migrate from Pages to the App Router › Migrating from pages to app › Step 7: Styling",
+        "Font Module › Using Multiple Fonts › Tailwind CSS v3"
+      ]
+    }
+  ]
+}

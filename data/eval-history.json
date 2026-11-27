@@ -1,0 +1,28 @@
+[
+  {
+    "version": "v1",
+    "date": "2026-11-27",
+    "change": "First full run. The reranker saw the first 700 characters of each passage.",
+    "metrics": {
+      "hit_at_1": 0.7333333333333333,
+      "mrr_at_10": 0.7983333333333333,
+      "fact_recall": 0.8888888888888888,
+      "fully_correct_rate": 0.8666666666666667,
+      "faithful_rate": 0.9655172413793104,
+      "correct_abstention_rate": 1
+    }
+  },
+  {
+    "version": "v2",
+    "date": "2026-11-27",
+    "change": "The reranker sees 1,400 characters. v1 graded the cacheLife passages low because their tables of timings start after character 800.",
+    "metrics": {
+      "hit_at_1": 0.8,
+      "mrr_at_10": 0.85,
+      "fact_recall": 0.9444444444444444,
+      "fully_correct_rate": 0.9,
+      "faithful_rate": 0.9655172413793104,
+      "correct_abstention_rate": 1
+    }
+  }
+]
