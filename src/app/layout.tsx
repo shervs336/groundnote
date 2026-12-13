@@ -7,7 +7,7 @@ const mono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 const serif = Newsreader({ variable: "--font-newsreader", subsets: ["latin"], style: ["normal", "italic"] });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://groundnote.vercel.app"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://groundnote-docs.vercel.app"),
   title: { default: "Groundnote: ask the Next.js docs", template: "%s · Groundnote" },
   description:
     "A retrieval-augmented assistant for the Next.js App Router docs. Hybrid search, reranking, cited answers, and an honest 'I don't know' — measured by a published evaluation.",

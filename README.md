@@ -1,6 +1,6 @@
 # Groundnote: ask the Next.js docs
 
-**Live:** https://groundnote.vercel.app · **Evaluation:** [/evals](https://groundnote.vercel.app/evals)
+**Live:** https://groundnote-docs.vercel.app · **Evaluation:** [/evals](https://groundnote-docs.vercel.app/evals)
 
 A retrieval-augmented assistant for the Next.js 16 App Router documentation. It finds passages with keyword search and embeddings together, has a model grade them, and answers only from the passages that hold up, citing each claim. When the docs don't cover a question, it says so instead of guessing. A published evaluation of 40 questions shows how well each step works.
 
@@ -36,7 +36,7 @@ The case study is in [`docs/case-study.md`](docs/case-study.md).
 | Answerable questions wrongly declined | 3% (1 of 30) |
 | Citations to a source that wasn't given | 0 |
 
-Each question, its expected facts, the answer and the judge's verdict are on [/evals](https://groundnote.vercel.app/evals) and in [`data/eval-results.json`](data/eval-results.json).
+Each question, its expected facts, the answer and the judge's verdict are on [/evals](https://groundnote-docs.vercel.app/evals) and in [`data/eval-results.json`](data/eval-results.json).
 
 ## How it works
 

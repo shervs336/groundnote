@@ -3,7 +3,7 @@
 **Role:** Design and development (solo)
 **Type:** Retrieval-augmented assistant with a published evaluation
 **Stack:** Next.js 16, AI SDK 7, Gemini 3.5 Flash-Lite, Transformers.js (bge-small-en-v1.5), BM25 + RRF, Vitest, Tailwind CSS v4, Vercel
-**Links:** [Live](https://groundnote.vercel.app) · [Evaluation](https://groundnote.vercel.app/evals) · [Code](https://github.com/shervs336/groundnote)
+**Links:** [Live](https://groundnote-docs.vercel.app) · [Evaluation](https://groundnote-docs.vercel.app/evals) · [Code](https://github.com/shervs336/groundnote)
 
 ![Groundnote](thumbnail@2x.png)
 
